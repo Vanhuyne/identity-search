@@ -1,21 +1,23 @@
 import { useCallback, useState, useEffect } from "react";
 import { WalletIdentity } from "../types";
-import { WalletService } from "../service/WalletService";
+import { IdentitySearchService } from "../service/IdentitySearchService";
+import { IdentityType } from "../service/IdentityService";
 
-export const useWalletIdentity = (address: string | null) => {
+export const useIdentity = (identifier: string | null) => {
   const [identity, setIdentity] = useState<WalletIdentity[]>([]);
+  const [identityType, setIdentityType] = useState<IdentityType | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchIdentity = useCallback(async (walletAddress: string) => {
+  const fetchIdentity = useCallback(async (query: string) => {
     setIsLoading(true);
     setError(null);
 
     try {
-      console.log('Fetching identity for:', walletAddress);
-      const identities = await WalletService.getWalletIdentity(walletAddress);
-      console.log('Fetched identities:', identities);
-      setIdentity(identities || []);
+      const result = await IdentitySearchService.searchIdentity(query);
+      setIdentity(result.data || []);
+      setIdentityType(result.type);
+      console.log('Fetched identity:', result.type);
     } catch (err: any) {
       const errorMessage = err.response?.data?.message || err.message || 'Failed to fetch identity';
       setError(errorMessage);
@@ -27,23 +29,25 @@ export const useWalletIdentity = (address: string | null) => {
   }, []);
 
   const refetch = useCallback(() => {
-    if (address) {
-      fetchIdentity(address);
+    if (identifier) {
+      fetchIdentity(identifier);
     }
-  }, [address, fetchIdentity]);
+  }, [identifier, fetchIdentity]);
 
   useEffect(() => {
-    if (address) {
-      fetchIdentity(address);
+    if (identifier) {
+      fetchIdentity(identifier);
     } else {
       setIdentity([]);
+      setIdentityType(null);
       setError(null);
       setIsLoading(false);
     }
-  }, [address, fetchIdentity]);
+  }, [identifier, fetchIdentity]);
 
   return { 
-    identity, 
+    identity,
+    identityType,
     isLoading, 
     error,
     refetch

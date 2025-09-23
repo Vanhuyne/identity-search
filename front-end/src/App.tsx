@@ -4,11 +4,11 @@ import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import SearchBox from './components/SearchBox';
 import SearchResults from './components/SearchResults';
-import { useWalletIdentity } from './hooks/useWalletIdentity';
+import { useIdentity } from './hooks/useIdentity';
 
 const App: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const { identity, isLoading, error, refetch } = useWalletIdentity(searchTerm || null);
+  const { identity, isLoading, error, refetch } = useIdentity(searchTerm || null);
 
   const handleSearch = async (term: string): Promise<void> => {
     console.log('Search term:', term);
