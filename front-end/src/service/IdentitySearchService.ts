@@ -25,11 +25,6 @@ export class IdentitySearchService {
         case IdentityType.FARCASTER_USERNAME:
           result = await IdentityService.getFarcasterIdentityByUsername(cleanQuery);
           break;
-        case IdentityType.FARCASTER_FID:
-          // Extract numeric FID
-          const fid = cleanQuery.replace(/\D/g, '');
-          result = await IdentityService.getFarcasterIdentityByFid(fid);
-          break;
         case IdentityType.TWITTER:
           result = await IdentityService.getTwitterIdentity(cleanQuery);
           break;
@@ -58,11 +53,6 @@ export class IdentitySearchService {
     // Check for Ethereum address or ENS
     if (IdentityService.isValidEthereumAddress(query)) {
       return IdentityType.WALLET;
-    }
-    
-    // Check for Farcaster FID (numeric ID)
-    if (/^fid:?\s*\d+$/.test(query) || /^\d+$/.test(query)) {
-      return IdentityType.FARCASTER_FID;
     }
     
     // Look for platform-specific patterns or prefixes

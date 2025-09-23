@@ -61,7 +61,7 @@ const SearchBox: React.FC<SearchBoxProps> = ({
   }, []);
 
   return (
-    <div className="grid place-items-center mb-8 w-full">
+    <div className="grid place-items-center mb-2 w-full">
       <div className="relative w-full max-w-2xl">
         <input
           ref={inputRef}

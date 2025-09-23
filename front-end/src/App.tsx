@@ -5,6 +5,7 @@ import HeroSection from './components/HeroSection';
 import SearchBox from './components/SearchBox';
 import SearchResults from './components/SearchResults';
 import { useIdentity } from './hooks/useIdentity';
+import TrendingComponent from './components/Trending';
 
 const App: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState<string>('');
@@ -19,20 +20,9 @@ const App: React.FC = () => {
     setSearchTerm('');
   };
 
-  // // Debug log when identity changes
-  // useEffect(() => {
-  //   console.log('Identity data updated:', identity);
-  // }, [identity]);
-
-  // // Debug log for errors
-  // useEffect(() => {
-  //   if (error) {
-  //     console.error('Error in component:', error);
-  //   }
-  // }, [error]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-blue-50 flex flex-col">
+    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-gray-100 to-blue-100 flex flex-col">
       <div className="mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex-grow flex flex-col">
         <div className="grid gap-6 md:gap-8">
           <Header />
@@ -47,7 +37,9 @@ const App: React.FC = () => {
               isLoading={isLoading}
               error={error}
             />
+           
           </div>
+           <TrendingComponent />
         </div>
         
         <div className="mt-auto pt-6">

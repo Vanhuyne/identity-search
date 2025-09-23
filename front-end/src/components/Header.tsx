@@ -1,18 +1,17 @@
 import React from 'react';
+import logo from '../assets/logo.jpg'; // Adjust the path as necessary
 
-// Header Component with Logo
+// Header Component with Image Logo
 const Header = () => {
   return (
     <header className="flex items-center py-4">
-      <div className="bg-black text-white px-4 py-3 rounded-2xl font-bold text-lg flex items-center">
-       <span className="mr-1">WEB3</span>
-      <span className="text-blue-500">ID</span>
+      <div className="flex items-center">
+        <img 
+          src={logo} 
+          alt="WEB3 ID Logo" 
+          className="w-16 h-16 rounded-full object-cover" // Increased size and made circular
+        />
       </div>
-      
-      {/* Optional tagline */}
-      {/* <span className="ml-3 text-sm font-medium text-gray-600 hidden sm:block">
-        Blockchain Identity Explorer
-      </span> */}
     </header>
   );
 };

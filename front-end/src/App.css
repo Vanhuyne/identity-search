@@ -1,3 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+/* Set Roboto as the default font for the entire application */
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* ...existing code... */

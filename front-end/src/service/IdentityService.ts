@@ -4,7 +4,6 @@ import { WalletIdentity } from "../types";
 export enum IdentityType {
   WALLET = 'wallet',
   FARCASTER_USERNAME = 'farcaster/username',
-  FARCASTER_FID = 'farcaster/fid',
   TWITTER = 'twitter',
   LENS = 'lens',
   ZORA = 'zora'
@@ -38,10 +37,6 @@ export class IdentityService {
     return this.getIdentity(IdentityType.FARCASTER_USERNAME, username);
   }
 
-  // Get identity by Farcaster FID
-  static async getFarcasterIdentityByFid(fid: string): Promise<WalletIdentity[]> {
-    return this.getIdentity(IdentityType.FARCASTER_FID, fid);
-  }
 
   // Get identity by Twitter username
   static async getTwitterIdentity(username: string): Promise<WalletIdentity[]> {

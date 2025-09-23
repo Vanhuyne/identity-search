@@ -1,7 +1,7 @@
 import axios from "axios";
 
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'https://api.memoryproto.co';
-const API_TOKEN = process.env.REACT_APP_API_TOKEN || 'mem_bcea8c5181ddd5dd361ae6b02023a66e6d7047e6f0054611';
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL ;
+const API_TOKEN = process.env.REACT_APP_API_TOKEN;
 
 // Create axios instance with interceptors for better debugging
 export const apiClient = axios.create({
